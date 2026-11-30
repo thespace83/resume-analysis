@@ -29,12 +29,19 @@ TYPES: dict[str, FiltersState] = {
 
 
 @router.message(FiltersState.select_filter, F.text == "Отмена")
-async def cancel_handler(message: Message, state: FSMContext, repo: ResumesRepository) -> None:
+async def cancel_handler(
+        message: Message,
+        state: FSMContext,
+        repo: ResumesRepository,
+) -> None:
     await activate_find_document(message, state, repo)
 
 
 @router.message(FiltersState.select_filter)
-async def filter_handler(message: Message, state: FSMContext) -> None:
+async def filter_handler(
+        message: Message,
+        state: FSMContext,
+) -> None:
     text = message.text
     if text is None:
         await activate_filters(message, state)

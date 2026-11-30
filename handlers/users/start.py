@@ -13,5 +13,9 @@ router = Router(name="users:start")
 
 
 @router.message(CommandStart())
-async def start_handler(message: Message, state: FSMContext, repo: ResumesRepository) -> None:
+async def start_handler(
+        message: Message,
+        state: FSMContext,
+        repo: ResumesRepository,
+) -> None:
     await activate_main_menu(message, state, repo)

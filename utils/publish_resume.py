@@ -11,7 +11,11 @@ from utils.ai.ai import get_resume
 from utils.file_service import extract_context, download_document, get_document_url
 
 
-async def publish_document(bot: Bot, repo: ResumesRepository, document: Document):
+async def publish_document(
+        bot: Bot,
+        repo: ResumesRepository,
+        document: Document,
+):
     await download_document(bot, document)
 
     def _process() -> Resume:

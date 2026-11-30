@@ -17,18 +17,18 @@ from utils.publish_resume import publish_document
 
 async def activate_load_open_document(
         message: Message,
-        state: FSMContext
+        state: FSMContext,
 ) -> None:
     await state.set_state(LoadResumeState.waiting_for_open_document)
     await message.answer(
         f"Загрузите документы (максимум 10)\n\nДоступные форматы: pdf, docx",
-        reply_markup=get_cancel_keyboard()
+        reply_markup=get_cancel_keyboard(),
     )
 
 
 async def activate_load_closed_document(
         message: Message,
-        state: FSMContext
+        state: FSMContext,
 ) -> None:
     await state.set_state(LoadResumeState.waiting_for_close_document)
     await message.answer(
@@ -45,7 +45,7 @@ async def start_load_documents(
     await state.set_state(MenuState.menu)
     await message.answer(
         f"Вы можете продолжать работу\n\n"
-        "Документы обрабатывается и через некоторое время будут доступны"
+        "Документы обрабатывается и через некоторое время будут доступны",
     )
     await activate_main_menu(message, state, repo)
 
@@ -67,7 +67,7 @@ async def load_document(
         await message.answer(
             f"Не удалось загрузить документ {document_name}"
             "Бот поддерживает форматы .pdf и .docx"
-            "Максимальный размер файла 20МБ"
+            "Максимальный размер файла 20МБ",
         )
     return document
 
@@ -101,17 +101,19 @@ async def load_open_document(
         await publish_document(bot, repo, document)
     except NotOpenResume:
         await message.reply(
-            text=f"Документ {document.file_name} не открытое резюме"
+            text=f"Документ {document.file_name} не открытое резюме",
         )
     except Exception as err:
         await message.reply(
-            text=f"Документ {document.file_name} не загрузился, попробуйте ещё раз"
+            text=f"Документ {document.file_name} не загрузился, попробуйте ещё раз",
         )
         logging.error(err)
         traceback.print_exc()
 
 
-def is_document_correct(document: Document) -> bool:
+def is_document_correct(
+        document: Document,
+) -> bool:
     if document.file_name is None:
         return False
 
@@ -120,9 +122,13 @@ def is_document_correct(document: Document) -> bool:
     return is_format_available(document_name) and is_size_correct(document_size)
 
 
-def is_format_available(name: str | None) -> bool:
+def is_format_available(
+        name: str | None,
+) -> bool:
     return (name is not None) and (name.split(".")[-1:][0] == "pdf" or name.split(".")[-1:][0] == "docx")
 
 
-def is_size_correct(size: int | None) -> bool:
+def is_size_correct(
+        size: int | None,
+) -> bool:
     return (size is not None) and (size < 20 * 1024 * 1024)

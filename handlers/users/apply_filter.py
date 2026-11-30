@@ -46,18 +46,25 @@ STATE_TO_FILTER: dict[str, FilterTypes] = {
 }
 
 
-async def _current_filter_type(state: FSMContext) -> FilterTypes | None:
+async def _current_filter_type(
+        state: FSMContext,
+) -> FilterTypes | None:
     return STATE_TO_FILTER.get(await state.get_state())
 
 
 @router.message(StateFilter(*FILTER_STATES), F.text == "Отмена")
-async def cancel_handler(message: Message, state: FSMContext) -> None:
+async def cancel_handler(
+        message: Message,
+        state: FSMContext,
+) -> None:
     await activate_filters(message, state)
 
 
 @router.message(StateFilter(*FILTER_STATES), F.text == "Сбросить")
 async def reset_handler(
-        message: Message, state: FSMContext, repo: ResumesRepository
+        message: Message,
+        state: FSMContext,
+        repo: ResumesRepository,
 ) -> None:
     filter_type = await _current_filter_type(state)
     if filter_type is None:
@@ -67,7 +74,9 @@ async def reset_handler(
 
 @router.message(StateFilter(*FILTER_STATES), F.text)
 async def apply_handler(
-        message: Message, state: FSMContext, repo: ResumesRepository
+        message: Message,
+        state: FSMContext,
+        repo: ResumesRepository,
 ) -> None:
     filter_type = await _current_filter_type(state)
     if filter_type is None:

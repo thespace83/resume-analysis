@@ -67,7 +67,7 @@ async def reset_filters(
         message: Message,
         state: FSMContext,
         repo: ResumesRepository,
-        filter_type: FilterTypes
+        filter_type: FilterTypes,
 ) -> None:
     text = message.text
     if text is None:

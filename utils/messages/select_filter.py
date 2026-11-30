@@ -82,5 +82,5 @@ async def activate_filter(
     await state.set_state(target_state)
     await message.answer(
         answer[0],
-        reply_markup=answer[1]()
+        reply_markup=answer[1](),
     )

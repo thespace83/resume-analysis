@@ -10,7 +10,9 @@ from data.config import settings
 logger = logging.getLogger(__name__)
 
 
-async def on_startup(bot: Bot) -> None:
+async def on_startup(
+        bot: Bot,
+) -> None:
     logger.info("Bot started")
     for admin_id in settings.admins:
         try:
@@ -19,7 +21,9 @@ async def on_startup(bot: Bot) -> None:
             logger.warning("Could not notify admin %s: %s", admin_id, error)
 
 
-async def on_shutdown(bot: Bot) -> None:
+async def on_shutdown(
+        bot: Bot,
+) -> None:
     logger.info("Bot stopped")
     for admin_id in settings.admins:
         try:

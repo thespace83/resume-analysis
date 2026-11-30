@@ -22,7 +22,10 @@ async def get_pool() -> aiomysql.Pool:
 
 
 class DbSessionMiddleware(BaseMiddleware):
-    def __init__(self, pool: aiomysql.Pool):
+    def __init__(
+            self,
+            pool: aiomysql.Pool,
+    ):
         self.pool = pool
         self.repo = ResumesRepository(pool)
 
@@ -30,7 +33,7 @@ class DbSessionMiddleware(BaseMiddleware):
             self,
             handler: Callable[[TelegramObject, Dict[str, Any]], Awaitable[Any]],
             event: TelegramObject,
-            data: Dict[str, Any]
+            data: Dict[str, Any],
     ) -> Any:
         async with self.pool.acquire() as conn:
             data["repo"] = ResumesRepository(self.pool)

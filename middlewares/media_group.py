@@ -6,7 +6,10 @@ from aiogram.types import Message, TelegramObject
 
 
 class MediaGroupMiddleware(BaseMiddleware):
-    def __init__(self, latency: float = 0.1) -> None:
+    def __init__(
+            self,
+            latency: float = 0.1,
+    ) -> None:
         self.medias: dict[str, list[Message]] = {}
         self.latency = latency
 

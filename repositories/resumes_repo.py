@@ -3,11 +3,23 @@ import aiomysql
 from models.resume import Resume
 
 
-def get_where_clause(name=None, age=None, gender=None, education=None, region=None,
-                     profession=None, experience=None, type_of_employment=None,
-                     info=None, knowledge_of_languages=None,
-                     driving_license_category=None, own_car=None, citizenship=None,
-                     context=None, targets=None) -> tuple[str, list]:
+def get_where_clause(
+        name=None,
+        age=None,
+        gender=None,
+        education=None,
+        region=None,
+        profession=None,
+        experience=None,
+        type_of_employment=None,
+        info=None,
+        knowledge_of_languages=None,
+        driving_license_category=None,
+        own_car=None,
+        citizenship=None,
+        context=None,
+        targets=None,
+) -> tuple[str, list]:
     if targets is None:
         targets = []
 
@@ -77,11 +89,23 @@ def get_where_clause(name=None, age=None, gender=None, education=None, region=No
 
 
 def search_resumes(
-        name=None, age=None, gender=None, education=None, region=None,
-        profession=None, experience=None, type_of_employment=None,
-        info=None, knowledge_of_languages=None,
-        driving_license_category=None, own_car=None, citizenship=None,
-        context=None, targets=None, limit=20, offset=0,
+        name=None,
+        age=None,
+        gender=None,
+        education=None,
+        region=None,
+        profession=None,
+        experience=None,
+        type_of_employment=None,
+        info=None,
+        knowledge_of_languages=None,
+        driving_license_category=None,
+        own_car=None,
+        citizenship=None,
+        context=None,
+        targets=None,
+        limit=20,
+        offset=0,
 ):
     if targets is None:
         targets = []
@@ -104,11 +128,21 @@ def search_resumes(
 
 
 def search_count_of_resumes(
-        name=None, age=None, gender=None, education=None, region=None,
-        profession=None, experience=None, type_of_employment=None,
-        info=None, knowledge_of_languages=None,
-        driving_license_category=None, own_car=None, citizenship=None,
-        context=None, targets=None
+        name=None,
+        age=None,
+        gender=None,
+        education=None,
+        region=None,
+        profession=None,
+        experience=None,
+        type_of_employment=None,
+        info=None,
+        knowledge_of_languages=None,
+        driving_license_category=None,
+        own_car=None,
+        citizenship=None,
+        context=None,
+        targets=None,
 ):
     where_clause, params = get_where_clause(name=name, age=age, gender=gender, education=education, region=region,
                                             profession=profession, experience=experience,
@@ -126,10 +160,16 @@ def search_count_of_resumes(
 
 
 class ResumesRepository:
-    def __init__(self, pool: aiomysql.Pool):
+    def __init__(
+            self,
+            pool: aiomysql.Pool,
+    ):
         self.pool = pool
 
-    async def create(self, resume: Resume) -> int:
+    async def create(
+            self,
+            resume: Resume,
+    ) -> int:
         async with self.pool.acquire() as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
@@ -137,7 +177,7 @@ class ResumesRepository:
                     "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
                     (resume.document_url, resume.name, resume.age, resume.gender, resume.education, resume.region,
                      resume.profession, resume.experience, resume.type_of_employment, resume.info,
-                     resume.driving_license_category, resume.own_car, resume.citizenship, resume.context)
+                     resume.driving_license_category, resume.own_car, resume.citizenship, resume.context),
                 )
                 resume_id = cur.lastrowid
                 if resume.knowledge_of_languages is not None:
@@ -145,13 +185,17 @@ class ResumesRepository:
                         await cur.execute(
                             "INSERT INTO `knowledge-of-languages` (`id`, `language`, `level`) " +
                             "VALUES (%s, %s, %s)",
-                            (resume_id, knowledge['language'], knowledge['level'])
+                            (resume_id, knowledge['language'], knowledge['level']),
                         )
                 await self.write_similar_resumes(resume_id, resume.context)
 
                 return resume_id
 
-    async def write_similar_resumes(self, resume_id: int, context: str):
+    async def write_similar_resumes(
+            self,
+            resume_id: int,
+            context: str,
+    ):
         async with self.pool.acquire() as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
@@ -171,7 +215,7 @@ class ResumesRepository:
                     await cur.execute(
                         "INSERT INTO `similar_resumes` (`id`, `similar`) " +
                         "VALUES (%s, %s)",
-                        (resume_id, number)
+                        (resume_id, number),
                     )
 
     async def get_count_of_resumes(
@@ -190,7 +234,7 @@ class ResumesRepository:
             own_car=None,
             citizenship=None,
             context=None,
-            targets=None
+            targets=None,
     ) -> int:
         async with self.pool.acquire() as conn:
             async with conn.cursor() as cur:
@@ -198,7 +242,7 @@ class ResumesRepository:
                     name=name, age=age, gender=gender, education=education, region=region, profession=profession,
                     experience=experience, type_of_employment=type_of_employment, info=info,
                     knowledge_of_languages=knowledge_of_languages, driving_license_category=driving_license_category,
-                    own_car=own_car, citizenship=citizenship, context=context, targets=targets
+                    own_car=own_car, citizenship=citizenship, context=context, targets=targets,
                 )
                 await cur.execute(query, params)
                 row = await cur.fetchone()
@@ -251,11 +295,14 @@ class ResumesRepository:
                         driving_license_category=row[11],
                         own_car=row[12],
                         citizenship=row[13],
-                        context=row[14]
+                        context=row[14],
                     )
                 return resumes
 
-    async def get_resume(self, number: int) -> Resume | None:
+    async def get_resume(
+            self,
+            number: int,
+    ) -> Resume | None:
         async with self.pool.acquire() as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
@@ -286,7 +333,7 @@ class ResumesRepository:
                     driving_license_category=row[11],
                     own_car=row[12],
                     citizenship=row[13],
-                    context=row[14]
+                    context=row[14],
                 )
 
                 await cur.execute(
@@ -309,7 +356,10 @@ class ResumesRepository:
 
                 return resume
 
-    async def get_similar_resumes(self, resume_id: int) -> list[int]:
+    async def get_similar_resumes(
+            self,
+            resume_id: int,
+    ) -> list[int]:
         async with self.pool.acquire() as conn:
             async with conn.cursor() as cur:
                 similar = []
@@ -334,7 +384,10 @@ class ResumesRepository:
 
                 return similar
 
-    async def find_similar_resumes(self, context: str) -> list[int]:
+    async def find_similar_resumes(
+            self,
+            context: str,
+    ) -> list[int]:
         async with self.pool.acquire() as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
@@ -351,7 +404,10 @@ class ResumesRepository:
                 rows = await cur.fetchall()
                 return [row[0] for row in rows]
 
-    async def get_document_id(self, number: int) -> str:
+    async def get_document_id(
+            self,
+            number: int,
+    ) -> str:
         async with self.pool.acquire() as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
@@ -365,7 +421,10 @@ class ResumesRepository:
                 row = await cur.fetchall()
                 return row[0][0]
 
-    async def delete(self, resume_id) -> bool:
+    async def delete(
+            self,
+            resume_id,
+    ) -> bool:
         async with self.pool.acquire() as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
@@ -374,7 +433,7 @@ class ResumesRepository:
                     FROM resumes
                     WHERE id = %s
                     """,
-                    (resume_id,)
+                    (resume_id,),
                 )
                 await cur.execute(
                     """
@@ -383,6 +442,6 @@ class ResumesRepository:
                     WHERE id = %s
                        OR similar = %s
                     """,
-                    (resume_id, resume_id)
+                    (resume_id, resume_id),
                 )
                 return cur.rowcount > 0

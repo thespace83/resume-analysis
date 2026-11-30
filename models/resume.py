@@ -38,5 +38,7 @@ class Resume:
     citizenship: Optional[str]
     context: str
 
-    def __str__(self):
+    def __str__(
+            self,
+    ):
         return str(__dict__)

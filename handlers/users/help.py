@@ -11,7 +11,9 @@ router = Router(name="users:help")
 
 
 @router.message(Command("help"))
-async def help_handler(message: Message) -> None:
+async def help_handler(
+        message: Message,
+) -> None:
     await message.answer(
         "<b>Анализатор резюме</b>\n"
         "/start — чтобы начать работу\n"

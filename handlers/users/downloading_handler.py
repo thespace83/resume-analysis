@@ -8,7 +8,11 @@ from utils.messages.downloading_documents import downloading_documents
 
 router = Router(name="users:downloading")
 
-@router.message(FindResumeState.watching, F.text == "Скачать")
-async def download_handler(message: Message, state: FSMContext, repo: ResumesRepository) -> None:
-    await downloading_documents(message, state, repo)
 
+@router.message(FindResumeState.watching, F.text == "Скачать")
+async def download_handler(
+        message: Message,
+        state: FSMContext,
+        repo: ResumesRepository,
+) -> None:
+    await downloading_documents(message, state, repo)
