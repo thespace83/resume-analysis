@@ -6,7 +6,6 @@ from aiogram.types import Document, FSInputFile
 from pypdf import PdfReader
 
 
-
 def extract_text_pdf(
         path: str,
 ) -> str:
@@ -57,3 +56,9 @@ def get_document(
     if document is None:
         raise
     return document
+
+
+def remove_document(
+        document_url: str,
+) -> None:
+    os.remove(os.path.join(os.getcwd(), "documents", document_url))

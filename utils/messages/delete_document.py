@@ -2,8 +2,10 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
 from keyboards.default import get_delete_keyboard
+from models.resume import Resume
 from repositories.resumes_repo import ResumesRepository
 from states import DeleteResumeState
+from utils.file_service import remove_document
 from utils.messages.find_documents import activate_find_document
 
 
@@ -22,7 +24,12 @@ async def delete_document(
         state: FSMContext,
         repo: ResumesRepository,
 ) -> None:
-    resume_id = await state.get_value("target")
+    resume_id: int = int(await state.get_value("target"))
+    resume: Resume | None = await repo.get_resume(resume_id)
+    if not resume:
+        raise
+
     await repo.delete(resume_id)
+    remove_document(resume.document_url)
     await message.answer(text=f"Резюме #{resume_id} удалено")
     await activate_find_document(message, state, repo)

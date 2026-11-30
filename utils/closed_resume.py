@@ -2,7 +2,7 @@ from aiogram import Bot
 from aiogram.types import Document
 
 from repositories.resumes_repo import ResumesRepository
-from utils.file_service import extract_context, get_document_url
+from utils.file_service import extract_context, get_document_url, remove_document
 from utils.publish_resume import download_document
 
 
@@ -14,5 +14,7 @@ async def find_similar_document(
     await download_document(bot, document)
 
     context = extract_context(get_document_url(document))
+
+    remove_document(get_document_url(document))
 
     return await repo.find_similar_resumes(context)
