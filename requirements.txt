@@ -7,3 +7,4 @@ aiomysql
 python-dotenv
 openai
 python-docx
+pydantic
