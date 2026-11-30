@@ -86,8 +86,8 @@ async def load_closed_document(
     except Exception as err:
         logging.error(err)
         traceback.print_exc()
-
-    await activate_find_document(message, state, repo)
+    finally:
+        await activate_find_document(message, state, repo)
 
 
 async def load_open_document(
