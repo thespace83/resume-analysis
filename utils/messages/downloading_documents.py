@@ -24,5 +24,4 @@ async def downloading_documents(
                 caption=resume.name if resume.name else "",
                 document=get_document(resume.document_url),
             )
-    else:
-        await activate_find_document(message, state, repo)
+    await activate_find_document(message, state, repo)
