@@ -10,7 +10,7 @@ from utils.ai.external_ai_service import ExternalAIService
 client = openai.OpenAI(
     api_key=settings.YANDEX_CLOUD_API_KEY,
     base_url="https://ai.api.cloud.yandex.net/v1",
-    project=settings.YANDEX_CLOUD_FOLDER
+    project=settings.YANDEX_CLOUD_FOLDER,
 )
 
 external_ai_service = ExternalAIService(
@@ -20,7 +20,10 @@ external_ai_service = ExternalAIService(
 )
 
 
-def get_resume(document_url: str, context: str) -> Resume:
+def get_resume(
+        document_url: str,
+        context: str,
+) -> Resume:
     try:
         data: dict = external_ai_service.request(context)
         return Resume(
@@ -38,8 +41,9 @@ def get_resume(document_url: str, context: str) -> Resume:
             driving_license_category=str(data['driving-license-category']),
             own_car=str(data['own-car']),
             citizenship=str(data['citizenship']),
-            context=context
+            context=context,
         )
     except Exception as e:
         logging.error(e)
         traceback.print_exc()
+        raise e

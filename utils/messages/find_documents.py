@@ -15,17 +15,17 @@ from states import FiltersState, FindResumeState
 async def activate_find_document(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository
+        repo: ResumesRepository,
 ) -> None:
     await state.set_state(FindResumeState.watching)
     await state.update_data(target=None)
 
     await message.answer(
-        html.quote(await create_filters_message(state))
+        html.quote(await create_filters_message(state)),
     )
     await message.answer(
         await create_resumes_message(state, repo),
-        reply_markup=await get_find_files_keyboard(state)
+        reply_markup=await get_find_files_keyboard(state),
     )
 
 
@@ -36,11 +36,15 @@ async def activate_filters(
     await state.set_state(FiltersState.select_filter)
     await message.answer(
         "Выберите желаемый фильтр",
-        reply_markup=get_select_filter_keyboard()
+        reply_markup=get_select_filter_keyboard(),
     )
 
 
-async def examine_file(message: Message, state: FSMContext, repo: ResumesRepository) -> None:
+async def examine_file(
+        message: Message,
+        state: FSMContext,
+        repo: ResumesRepository,
+) -> None:
     if message.text is None:
         await activate_find_document(message, state, repo)
         return
@@ -85,7 +89,7 @@ async def examine_file(message: Message, state: FSMContext, repo: ResumesReposit
                     msg += f" {language} ({level})\n"
 
             if s:
-                msg += f"Аналогичные файлы: "
+                msg += "Аналогичные файлы: "
                 for t in s:
                     msg += f" #{t}"
 
@@ -94,55 +98,59 @@ async def examine_file(message: Message, state: FSMContext, repo: ResumesReposit
         await message.answer_document(
             caption=await get_info(),
             document=document,
-            reply_markup=get_file_watching_keyboard()
+            reply_markup=get_file_watching_keyboard(),
         )
 
 
 async def create_resumes_message(
         state: FSMContext,
-        repo: ResumesRepository
+        repo: ResumesRepository,
 ) -> str:
-    name = await state.get_value("name")
-    education = await state.get_value("education")
-    profession = await state.get_value("profession")
-    info = await state.get_value("info")
-    gender = await state.get_value("gender")
-    own_car = await state.get_value("own_car")
-    age = await state.get_value("age")
-    experience = await state.get_value("experience")
-    region = await state.get_value("region")
-    type_of_employment = await state.get_value("type_of_employment")
-    citizenship = await state.get_value("citizenship")
-    driving_license_category = await state.get_value("driving_license_category")
-    knowledge_of_languages = await state.get_value("knowledge_of_languages")
+    resume: Resume = Resume(
+        document_url="",
+        name=await state.get_value("name"),
+        education=await state.get_value("education"),
+        profession=await state.get_value("profession"),
+        info=await state.get_value("info"),
+        gender=await state.get_value("gender"),
+        own_car=await state.get_value("own_car"),
+        age=await state.get_value("age"),
+        experience=await state.get_value("experience"),
+        region=await state.get_value("region"),
+        type_of_employment=await state.get_value("type_of_employment"),
+        citizenship=await state.get_value("citizenship"),
+        driving_license_category=await state.get_value("driving_license_category"),
+        knowledge_of_languages=await state.get_value("knowledge_of_languages"),
+        context="",
+    )
     targets = await state.get_value("targets")
 
     params = {
-        "name": name,
-        "education": education,
-        "profession": profession,
-        "info": info,
-        "gender": gender,
-        "own_car": own_car,
-        "age": age,
-        "experience": experience,
-        "region": region,
-        "type_of_employment": type_of_employment,
-        "citizenship": citizenship,
-        "driving_license_category": driving_license_category,
+        "name": resume.name,
+        "education": resume.education,
+        "profession": resume.profession,
+        "info": resume.info,
+        "gender": resume.gender,
+        "own_car": resume.own_car,
+        "age": resume.age,
+        "experience": resume.experience,
+        "region": resume.region,
+        "type_of_employment": resume.type_of_employment,
+        "citizenship": resume.citizenship,
+        "driving_license_category": resume.driving_license_category,
         "targets": targets
     }
-    if knowledge_of_languages is not None:
+    if resume.knowledge_of_languages is not None:
         params["knowledge_of_languages"] = [{
-            "language": str(knowledge_of_languages).split()[0],
-            "level": str(knowledge_of_languages).split()[1],
+            "language": str(resume.knowledge_of_languages).split()[0],
+            "level": str(resume.knowledge_of_languages).split()[1],
         }]
     msg: str = f"Найдено {await repo.get_count_of_resumes(
-        **params
+        **params,
     )} файлов\n\n"
 
     for table_id, resume in (await repo.get_resumes(
-            10, 0, **params
+            10, 0, **params,
     )).items():
         msg += f"#{table_id}: {resume.name if resume.name else 'Без имени'}\n"
 
@@ -182,5 +190,4 @@ async def create_filters_message(
 
     if exists:
         return "Активированные фильтры:\n" + filters
-    else:
-        return "Фильтров не добавлено"
+    return "Фильтров не добавлено"

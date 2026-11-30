@@ -1,5 +1,4 @@
 import asyncio
-import os
 
 from aiogram import Bot
 from aiogram.types import Document

@@ -21,7 +21,7 @@ async def activate_load_open_document(
 ) -> None:
     await state.set_state(LoadResumeState.waiting_for_open_document)
     await message.answer(
-        f"Загрузите документы (максимум 10)\n\nДоступные форматы: pdf, docx",
+        "Загрузите документы (максимум 10)\n\nДоступные форматы: pdf, docx",
         reply_markup=get_cancel_keyboard(),
     )
 
@@ -32,7 +32,7 @@ async def activate_load_closed_document(
 ) -> None:
     await state.set_state(LoadResumeState.waiting_for_close_document)
     await message.answer(
-        f"Загрузите один документ\n\nДоступные форматы: pdf, docx",
+        "Загрузите один документ\n\nДоступные форматы: pdf, docx",
         reply_markup=get_cancel_keyboard(),
     )
 
@@ -44,7 +44,7 @@ async def start_load_documents(
 ) -> None:
     await state.set_state(MenuState.menu)
     await message.answer(
-        f"Вы можете продолжать работу\n\n"
+        "Вы можете продолжать работу\n\n"
         "Документы обрабатывается и через некоторое время будут доступны",
     )
     await activate_main_menu(message, state, repo)

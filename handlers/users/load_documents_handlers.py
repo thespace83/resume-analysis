@@ -30,7 +30,7 @@ async def load_close_document_handler(
 
 
 @router.message(LoadResumeState.waiting_for_open_document, F.text == "Отмена")
-async def cancel_handler(
+async def cancel_load_open_document_handler(
         message: Message,
         state: FSMContext,
         repo: ResumesRepository,
@@ -39,7 +39,7 @@ async def cancel_handler(
 
 
 @router.message(LoadResumeState.waiting_for_close_document, F.text == "Отмена")
-async def cancel_handler(
+async def cancel_load_closed_document_handler(
         message: Message,
         state: FSMContext,
         repo: ResumesRepository,
@@ -53,7 +53,7 @@ async def open_document_delivered_handler(
         bot: Bot,
         state: FSMContext,
         repo: ResumesRepository,
-        media_events: list[Message] = [],
+        media_events: list[Message],
 ) -> None:
     messages = media_events or [message]
 

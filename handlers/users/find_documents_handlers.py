@@ -51,7 +51,7 @@ async def cancel_handler(
 
 
 @router.message(FindResumeState.watching, F.text == "Фильтры")
-async def update_handler(
+async def filters_handler(
         message: Message,
         state: FSMContext,
 ) -> None:
@@ -80,7 +80,6 @@ async def back_handler(
 async def delete_document_handler(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
 ) -> None:
     await activate_delete_menu(message, state)
 

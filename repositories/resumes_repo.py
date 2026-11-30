@@ -23,7 +23,7 @@ def get_where_clause(
     if targets is None:
         targets = []
 
-    targets_query = f""
+    targets_query = ""
     if len(targets) > 0:
         targets_query = f"resumes.id = " + " OR resumes.id = ".join(map(str, targets))
 
@@ -84,8 +84,7 @@ def get_where_clause(
         if knowledge_of_languages is not None:
             query = "JOIN `knowledge-of-languages` USING(id) " + query
         return query, params
-    else:
-        return "", []
+    return "", []
 
 
 def search_resumes(

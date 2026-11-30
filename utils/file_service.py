@@ -5,7 +5,6 @@ from aiogram import Bot
 from aiogram.types import Document, FSInputFile
 from pypdf import PdfReader
 
-from models.resume import Resume
 
 
 def extract_text_pdf(
@@ -30,7 +29,7 @@ def extract_context(
         document_url: str,
 ) -> str:
     path = os.path.join("documents", document_url)
-    file_type = str(document_url).split(".")[-1]
+    file_type = str(document_url).rsplit('.', maxsplit=1)[-1]
     return extract_text_pdf(path) if file_type == "pdf" else extract_text_docx(path)
 
 
@@ -38,14 +37,14 @@ async def download_document(
         bot: Bot,
         document: Document,
 ):
-    file_type = str(document.file_name).split(".")[-1]
+    file_type = str(document.file_name).rsplit('.', maxsplit=1)[-1]
     await bot.download(document, destination=os.path.join(os.getcwd(), "documents", f"{document.file_id}.{file_type}"))
 
 
 def get_document_url(
         document: Document,
 ) -> str:
-    file_type = str(document.file_name).split(".")[-1]
+    file_type = str(document.file_name).rsplit('.', maxsplit=1)[-1]
     return f"{document.file_id}.{file_type}"
 
 
@@ -57,5 +56,4 @@ def get_document(
                            filename=f"Резюме.{document_type}")
     if document is None:
         raise
-    else:
-        return document
+    return document
