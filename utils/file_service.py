@@ -49,10 +49,14 @@ def get_document_url(
 
 def get_document(
         document_url: str,
+        document_name: str | None = None,
 ) -> FSInputFile:
+    if document_name is None:
+        document_name = "Резюме"
+
     document_type = document_url.split(".")[-1]
     document = FSInputFile(os.path.join(os.getcwd(), "documents", document_url),
-                           filename=f"Резюме.{document_type}")
+                           filename=f"{document_name}.{document_type}")
     if document is None:
         raise
     return document
