@@ -22,7 +22,7 @@ async def load_open_document_handler(
 
 
 @router.message(MenuState.menu, F.text == "Загрузка Закрытого")
-async def load_close_document_handler(
+async def load_closed_document_handler(
         message: Message,
         state: FSMContext,
 ) -> None:
