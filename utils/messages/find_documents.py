@@ -58,8 +58,9 @@ async def examine_file(
 
         document_url: str = resume.document_url
         document_type = document_url.split(".")[-1]
+        document_name = f"{resume.name or "Резюме"}.{document_type}"
         document = FSInputFile(os.path.join(os.getcwd(), "documents", document_url),
-                               filename=f"Резюме.{document_type}")
+                               filename=document_name)
 
         await state.set_state(FindResumeState.watching_target)
         await state.update_data(target=number)
