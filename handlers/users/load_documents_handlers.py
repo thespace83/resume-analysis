@@ -8,6 +8,7 @@ from aiogram.types import Message
 
 from repositories.resumes_repo import ResumesRepository
 from states import LoadResumeState, MenuState
+from utils.messages.find_documents import activate_find_document
 from utils.messages.load_document import load_open_document, load_closed_document, start_load_documents, \
     activate_load_closed_document
 from utils.messages.menu import activate_main_menu
@@ -38,8 +39,13 @@ async def closed_document_delivered_handler(
         bot: Bot,
         state: FSMContext,
         repo: ResumesRepository,
+        media_events: Optional[list[Message]] = None,
 ) -> None:
-    await load_closed_document(bot, state, message, repo)
+    messages = media_events or [message]
+
+    for msg in messages:
+        await load_closed_document(bot, state, msg, repo)
+    await activate_find_document(message, state, repo)
 
 
 @router.message(F.document)

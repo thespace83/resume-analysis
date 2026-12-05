@@ -1,3 +1,4 @@
+import logging
 import os
 
 from aiogram import html
@@ -96,8 +97,14 @@ async def examine_file(
 
             return msg
 
+        resume_info: str | None = await get_info()
+        if resume_info is None:
+            raise
+        await message.answer(
+            text=resume_info,
+        )
         await message.answer_document(
-            caption=await get_info(),
+            caption="",
             document=document,
             reply_markup=get_file_watching_keyboard(),
         )

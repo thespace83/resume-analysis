@@ -68,13 +68,15 @@ async def load_closed_document(
     document: Document = await load_document(message)
 
     try:
-        similar_resumes: list[int] = await find_similar_document(bot, repo, document)
+        similar_with_target: list[int] = await find_similar_document(bot, repo, document)
+        similar_resumes: list[int] | None = await state.get_value("targets")
+        if similar_resumes is None:
+            similar_resumes = []
+        similar_resumes += similar_with_target
         await state.update_data(targets=similar_resumes)
     except Exception as err:
         logging.error(err)
         traceback.print_exc()
-    finally:
-        await activate_find_document(message, state, repo)
 
 
 async def load_open_document(
