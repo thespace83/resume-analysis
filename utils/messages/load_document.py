@@ -7,7 +7,7 @@ from aiogram.types import Message, Document
 
 from exeptions.not_open_resume import NotOpenResume
 from keyboards.default import get_cancel_keyboard
-from repositories.resumes_repo import ResumesRepository
+from repositories.resumes_repository import ResumesRepository
 from states import LoadResumeState, MenuState
 from utils.closed_resume import find_similar_document
 from utils.messages.find_documents import activate_find_document

@@ -4,7 +4,7 @@ from aiogram import F, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
-from repositories.resumes_repo import ResumesRepository
+from repositories.resumes_repository import ResumesRepository
 from states import MenuState, DeleteResumeState
 from states.find_resume import FindResumeState
 from utils.messages.delete_document import activate_delete_menu, delete_document

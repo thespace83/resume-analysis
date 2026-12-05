@@ -5,7 +5,7 @@ from aiogram import BaseMiddleware
 from aiogram.types import TelegramObject
 
 from data.config import settings
-from repositories.resumes_repo import ResumesRepository
+from repositories.resumes_repository import ResumesRepository
 
 
 async def get_pool() -> aiomysql.Pool:

@@ -9,7 +9,7 @@ from keyboards.default import get_find_files_keyboard
 from keyboards.default.find_kb import get_file_watching_keyboard
 from keyboards.default.filers_kb import get_select_filter_keyboard
 from models.resume import Resume
-from repositories.resumes_repo import ResumesRepository
+from repositories.resumes_repository import ResumesRepository
 from states import FiltersState, FindResumeState
 
 

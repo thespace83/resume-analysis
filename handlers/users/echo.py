@@ -5,7 +5,7 @@ from aiogram import F, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
-from repositories.resumes_repo import ResumesRepository
+from repositories.resumes_repository import ResumesRepository
 from states import LoadResumeState
 from utils.messages.menu import activate_main_menu
 

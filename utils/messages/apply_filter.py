@@ -2,7 +2,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
 from models.resume import FilterTypes
-from repositories.resumes_repo import ResumesRepository
+from repositories.resumes_repository import ResumesRepository
 from states import FiltersState
 from utils.messages.find_documents import activate_find_document
 from utils.messages.select_filter import activate_filter

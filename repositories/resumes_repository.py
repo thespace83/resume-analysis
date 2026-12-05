@@ -1,6 +1,7 @@
 import aiomysql
 
 from models.resume import Resume
+from repositories.knowledge_of_languages_repository import KnowledgeOfLanguagesRepository
 
 
 def get_where_clause(
@@ -164,6 +165,7 @@ class ResumesRepository:
             pool: aiomysql.Pool,
     ):
         self.pool = pool
+        self.knowledge_of_languages_repository = KnowledgeOfLanguagesRepository(pool)
 
     async def create(
             self,
@@ -179,13 +181,8 @@ class ResumesRepository:
                      resume.driving_license_category, resume.own_car, resume.citizenship, resume.context),
                 )
                 resume_id = cur.lastrowid
-                if resume.knowledge_of_languages is not None:
-                    for knowledge in resume.knowledge_of_languages:
-                        await cur.execute(
-                            "INSERT INTO `knowledge-of-languages` (`id`, `language`, `level`) " +
-                            "VALUES (%s, %s, %s)",
-                            (resume_id, knowledge['language'], knowledge['level']),
-                        )
+
+                await self.knowledge_of_languages_repository.write(resume_id, resume.knowledge_of_languages)
                 await self.write_similar_resumes(resume_id, resume.context)
 
                 return resume_id
@@ -382,6 +379,21 @@ class ResumesRepository:
                 similar += [row[0] for row in await cur.fetchall()]
 
                 return similar
+
+    async def apply_tokenization(
+            self,
+            resume_id: int,
+            terms: dict[str, int],
+    ) -> None:
+        async with self.pool.acquire() as conn:
+            async with conn.cursor() as cursor:
+                for term, term_count in terms.items():
+                    await cursor.execute(
+                        """
+                        INSERT INTO `resume-analysis`.`resume_terms` (`resume_id`, `term`, `term_count`)
+                        VALUES (%s, %s, %s);
+                        """, (resume_id, term, term_count),
+                    )
 
     async def find_similar_resumes(
             self,

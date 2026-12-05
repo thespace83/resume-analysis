@@ -1,7 +1,7 @@
 from aiogram import Bot
 from aiogram.types import Document
 
-from repositories.resumes_repo import ResumesRepository
+from repositories.resumes_repository import ResumesRepository
 from utils.file_service import extract_context, get_document_url, remove_document
 from utils.publish_resume import download_document
 

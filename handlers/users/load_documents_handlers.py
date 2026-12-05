@@ -6,7 +6,7 @@ from aiogram import F, Router, Bot
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
-from repositories.resumes_repo import ResumesRepository
+from repositories.resumes_repository import ResumesRepository
 from states import LoadResumeState, MenuState
 from utils.messages.find_documents import activate_find_document
 from utils.messages.load_document import load_open_document, load_closed_document, start_load_documents, \
