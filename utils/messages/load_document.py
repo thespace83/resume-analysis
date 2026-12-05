@@ -15,17 +15,6 @@ from utils.messages.menu import activate_main_menu
 from utils.publish_resume import publish_document
 
 
-async def activate_load_open_document(
-        message: Message,
-        state: FSMContext,
-) -> None:
-    await state.set_state(LoadResumeState.waiting_for_open_document)
-    await message.answer(
-        "Загрузите документы (максимум 10)\n\nДоступные форматы: pdf, docx",
-        reply_markup=get_cancel_keyboard(),
-    )
-
-
 async def activate_load_closed_document(
         message: Message,
         state: FSMContext,
@@ -44,7 +33,6 @@ async def start_load_documents(
 ) -> None:
     await state.set_state(MenuState.menu)
     await message.answer(
-        "Вы можете продолжать работу\n\n"
         "Документы обрабатывается и через некоторое время будут доступны",
     )
     await activate_main_menu(message, state, repo)
@@ -52,7 +40,6 @@ async def start_load_documents(
 
 async def load_document(
         message: Message,
-        repo: ResumesRepository,
 ) -> Document:
     if message.document is None:
         logging.error("The document has not been delivered.")
@@ -78,7 +65,7 @@ async def load_closed_document(
         message: Message,
         repo: ResumesRepository,
 ) -> None:
-    document: Document = await load_document(message, repo)
+    document: Document = await load_document(message)
 
     try:
         similar_resumes: list[int] = await find_similar_document(bot, repo, document)
@@ -95,7 +82,7 @@ async def load_open_document(
         message: Message,
         repo: ResumesRepository,
 ) -> None:
-    document: Document = await load_document(message, repo)
+    document: Document = await load_document(message)
 
     try:
         await publish_document(bot, repo, document)

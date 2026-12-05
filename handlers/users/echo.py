@@ -2,18 +2,14 @@
 from __future__ import annotations
 
 from aiogram import F, Router
+from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
+from repositories.resumes_repo import ResumesRepository
 from states import LoadResumeState
+from utils.messages.menu import activate_main_menu
 
 router = Router(name="users:echo")
-
-
-@router.message(LoadResumeState.waiting_for_open_document, F.text)
-async def load_open_document_echo_handler(
-        message: Message,
-) -> None:
-    await message.answer("Загрузите документ или используйте \"Отмена\"")
 
 
 @router.message(LoadResumeState.waiting_for_close_document, F.text)
@@ -21,3 +17,12 @@ async def load_closed_document_echo_handler(
         message: Message,
 ) -> None:
     await message.answer("Загрузите документ или используйте \"Отмена\"")
+
+
+@router.message()
+async def no_actions_handler(
+        message: Message,
+        state: FSMContext,
+        repo: ResumesRepository,
+) -> None:
+    await activate_main_menu(message, state, repo)

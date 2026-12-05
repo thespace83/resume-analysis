@@ -7,8 +7,7 @@ from aiogram.utils.keyboard import ReplyKeyboardBuilder
 def get_menu_keyboard() -> ReplyKeyboardMarkup:
     builder = ReplyKeyboardBuilder()
     builder.row(
-        KeyboardButton(text="Загрузка Открытого"),
-        KeyboardButton(text="Загрузка Закрытого"),
+        KeyboardButton(text="Загрузка Закрытого Резюме"),
     )
     builder.row(
         KeyboardButton(text="Поиск"),
