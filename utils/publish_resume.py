@@ -27,5 +27,5 @@ async def publish_document(
     resume = await asyncio.to_thread(_process)
     if resume.name == "":
         raise NotOpenResume
-    resume_id = await repo.create_resume(resume)
-    await repo.apply_tokenization(resume_id, tokenization(resume.context))
+
+    await repo.create_resume(resume)
