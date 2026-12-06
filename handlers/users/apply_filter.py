@@ -6,7 +6,6 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
 from models.resume import FilterTypes
-from repositories.resumes_repository import ResumesRepository
 from states import FiltersState
 from utils.messages.apply_filter import apply_filter, reset_filters
 from utils.messages.find_documents import activate_filters
@@ -64,7 +63,7 @@ async def cancel_handler(
 async def reset_handler(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     filter_type = await _current_filter_type(state)
     if filter_type is None:
@@ -76,7 +75,7 @@ async def reset_handler(
 async def apply_handler(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     filter_type = await _current_filter_type(state)
     if filter_type is None:

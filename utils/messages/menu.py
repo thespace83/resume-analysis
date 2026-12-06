@@ -2,6 +2,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
 from keyboards.default import get_menu_keyboard
+from repositories.data_base_repository import DataBaseRepository
 from repositories.resumes_repository import ResumesRepository
 from states import MenuState
 
@@ -9,7 +10,7 @@ from states import MenuState
 async def activate_main_menu(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     await state.set_state(MenuState.menu)
     await state.set_data({})

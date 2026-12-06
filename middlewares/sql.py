@@ -5,7 +5,7 @@ from aiogram import BaseMiddleware
 from aiogram.types import TelegramObject
 
 from data.config import settings
-from repositories.resumes_repository import ResumesRepository
+from repositories.data_base_repository import DataBaseRepository
 
 
 async def get_pool() -> aiomysql.Pool:
@@ -27,7 +27,7 @@ class DbSessionMiddleware(BaseMiddleware):
             pool: aiomysql.Pool,
     ):
         self.pool = pool
-        self.repo = ResumesRepository(pool)
+        self.repo = DataBaseRepository(pool)
 
     async def __call__(
             self,
@@ -36,6 +36,6 @@ class DbSessionMiddleware(BaseMiddleware):
             data: Dict[str, Any],
     ) -> Any:
         async with self.pool.acquire() as conn:
-            data["repo"] = ResumesRepository(self.pool)
+            data["repo"] = DataBaseRepository(self.pool)
             data["conn"] = conn
             return await handler(event, data)

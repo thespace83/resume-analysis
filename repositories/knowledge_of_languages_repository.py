@@ -20,7 +20,7 @@ class KnowledgeOfLanguagesRepository:
                 if knowledge_of_languages is not None:
                     for knowledge in knowledge_of_languages:
                         await cursor.execute(
-                            "INSERT INTO `knowledge-of-languages` (`id`, `language`, `level`) " +
+                            "INSERT INTO `knowledge_of_languages` (`id`, `language`, `level`) " +
                             "VALUES (%s, %s, %s)",
                             (resume_id, knowledge['language'], knowledge['level']),
                         )

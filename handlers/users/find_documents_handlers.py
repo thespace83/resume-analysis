@@ -4,7 +4,7 @@ from aiogram import F, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
-from repositories.resumes_repository import ResumesRepository
+from repositories.data_base_repository import DataBaseRepository
 from states import MenuState, DeleteResumeState
 from states.find_resume import FindResumeState
 from utils.messages.delete_document import activate_delete_menu, delete_document
@@ -18,7 +18,7 @@ router = Router(name="users:find")
 async def find_handler(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     await activate_find_document(message, state, repo)
 
@@ -27,7 +27,7 @@ async def find_handler(
 async def find_handler(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     await activate_find_document(message, state, repo)
 
@@ -36,7 +36,7 @@ async def find_handler(
 async def update_handler(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     await activate_find_document(message, state, repo)
 
@@ -45,7 +45,7 @@ async def update_handler(
 async def cancel_handler(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     await activate_main_menu(message, state, repo)
 
@@ -62,7 +62,7 @@ async def filters_handler(
 async def examine_file_handler(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     await examine_file(message, state, repo)
 
@@ -71,7 +71,7 @@ async def examine_file_handler(
 async def back_handler(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     await activate_find_document(message, state, repo)
 
@@ -88,7 +88,7 @@ async def delete_document_handler(
 async def cancel_delete_document_handler(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     await activate_find_document(message, state, repo)
 
@@ -97,6 +97,6 @@ async def cancel_delete_document_handler(
 async def accept_delete_handler(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     await delete_document(message, state, repo)

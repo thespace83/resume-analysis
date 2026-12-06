@@ -2,6 +2,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
 from models.resume import FilterTypes
+from repositories.data_base_repository import DataBaseRepository
 from repositories.resumes_repository import ResumesRepository
 from states import FiltersState
 from utils.messages.find_documents import activate_find_document
@@ -30,7 +31,7 @@ OWN_CAR_VARIANTS = {"Да", "Нет"}
 async def apply_filter(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
         target: FilterTypes,
 ) -> None:
     text = message.text
@@ -66,7 +67,7 @@ async def apply_filter(
 async def reset_filters(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
         filter_type: FilterTypes,
 ) -> None:
     text = message.text

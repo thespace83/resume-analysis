@@ -6,7 +6,7 @@ from aiogram import F, Router, Bot
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
-from repositories.resumes_repository import ResumesRepository
+from repositories.data_base_repository import DataBaseRepository
 from states import LoadResumeState, MenuState
 from utils.messages.find_documents import activate_find_document
 from utils.messages.load_document import load_open_document, load_closed_document, start_load_documents, \
@@ -28,7 +28,7 @@ async def load_closed_document_handler(
 async def cancel_load_closed_document_handler(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     await activate_main_menu(message, state, repo)
 
@@ -38,7 +38,7 @@ async def closed_document_delivered_handler(
         message: Message,
         bot: Bot,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
         media_events: Optional[list[Message]] = None,
 ) -> None:
     messages = media_events or [message]
@@ -53,7 +53,7 @@ async def open_document_delivered_handler(
         message: Message,
         bot: Bot,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
         media_events: Optional[list[Message]] = None,
 ) -> None:
     messages = media_events or [message]

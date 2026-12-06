@@ -5,6 +5,7 @@ from aiogram import F, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
+from repositories.data_base_repository import DataBaseRepository
 from repositories.resumes_repository import ResumesRepository
 from states import LoadResumeState
 from utils.messages.menu import activate_main_menu
@@ -23,6 +24,6 @@ async def load_closed_document_echo_handler(
 async def no_actions_handler(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     await activate_main_menu(message, state, repo)

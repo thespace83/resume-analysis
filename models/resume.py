@@ -38,6 +38,26 @@ class Resume:
     citizenship: Optional[str]
     context: str
 
+    @staticmethod
+    def get_empty_resume() -> Resume:
+        return Resume(
+            document_url="",
+            name=None,
+            age=None,
+            gender=None,
+            education=None,
+            region=None,
+            profession=None,
+            experience=None,
+            type_of_employment=None,
+            info=None,
+            knowledge_of_languages=None,
+            driving_license_category=None,
+            own_car=None,
+            citizenship=None,
+            context="",
+        )
+
     def __str__(
             self,
     ):

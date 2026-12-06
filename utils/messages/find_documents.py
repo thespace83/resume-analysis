@@ -1,4 +1,3 @@
-import logging
 import os
 
 from aiogram import html
@@ -9,14 +8,14 @@ from keyboards.default import get_find_files_keyboard
 from keyboards.default.find_kb import get_file_watching_keyboard
 from keyboards.default.filers_kb import get_select_filter_keyboard
 from models.resume import Resume
-from repositories.resumes_repository import ResumesRepository
+from repositories.data_base_repository import DataBaseRepository
 from states import FiltersState, FindResumeState
 
 
 async def activate_find_document(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     await state.set_state(FindResumeState.watching)
     await state.update_data(target=None)
@@ -44,7 +43,7 @@ async def activate_filters(
 async def examine_file(
         message: Message,
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> None:
     if message.text is None:
         await activate_find_document(message, state, repo)
@@ -112,7 +111,7 @@ async def examine_file(
 
 async def create_resumes_message(
         state: FSMContext,
-        repo: ResumesRepository,
+        repo: DataBaseRepository,
 ) -> str:
     resume: Resume = Resume(
         document_url="",
