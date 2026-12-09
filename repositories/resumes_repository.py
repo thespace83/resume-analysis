@@ -1,3 +1,4 @@
+import logging
 from typing import Optional
 
 import aiomysql
@@ -297,21 +298,39 @@ class ResumesRepository:
 
     async def find_similar_resumes(
             self,
-            context: str,
     ) -> list[int]:
+
         async with self.pool.acquire() as conn:
             async with conn.cursor() as cursor:
                 await cursor.execute(
                     """
                     SELECT r.id
-                    FROM resumes AS r
-                             CROSS JOIN (SELECT MAX(MATCH (context) AGAINST("%s")) AS max_relevance
-                                         FROM resumes) AS max_rel
-                    WHERE MATCH (r.context) AGAINST("%s") >= 0.9 * max_rel.max_relevance
-                      AND max_rel.max_relevance
-                        > 0;
-                    """, (context, context))
-
+                    FROM resumes r
+                    WHERE r.id != 0
+                      AND (SELECT (SUM(sub1.tf_idf * sub2.tf_idf) / (SELECT SQRT(SUM(tf_idf * tf_idf)) as lenght
+                                                                     FROM (SELECT i.term,
+                                                                                  COALESCE((i.idf * (SELECT t.tf
+                                                                                                     FROM terms t
+                                                                                                     WHERE t.term = i.term
+                                                                                                       AND t.resume_id = 0)),
+                                                                                           0) as tf_idf
+                                                                           FROM idf i) as sub) /
+                                   (SELECT SQRT(SUM(tf_idf * tf_idf)) as lenght
+                                    FROM (SELECT i.term,
+                                                 COALESCE((i.idf *
+                                                           (SELECT t.tf FROM terms t WHERE t.term = i.term AND t.resume_id = r.id)),
+                                                          0) as tf_idf
+                                          FROM idf i) as sub)) as reult
+                           FROM (SELECT i.term,
+                                        COALESCE((i.idf * (SELECT t.tf FROM terms t WHERE t.term = i.term AND t.resume_id = 0)),
+                                                 0) as tf_idf
+                                 FROM idf i) as sub1,
+                                (SELECT i.term,
+                                        COALESCE((i.idf * (SELECT t.tf FROM terms t WHERE t.term = i.term AND t.resume_id = r.id)),
+                                                 0) as tf_idf
+                                 FROM idf i) as sub2
+                           WHERE sub1.term = sub2.term) > 0.5
+                    """)
                 rows = await cursor.fetchall()
                 return [row[0] for row in rows]
 

@@ -1,3 +1,5 @@
+import logging
+
 from aiogram import Bot
 from aiogram.types import Document
 
@@ -15,7 +17,12 @@ async def find_similar_document(
     await download_document(bot, document)
 
     context = extract_context(get_document_url(document))
-
     remove_document(get_document_url(document))
 
-    return await repo.find_similar_resumes(context)
+    await repo.write_closed_document_terms(context)
+
+    similar_resumes: list[int] = await repo.find_similar_resumes()
+
+    logging.info(f"similar_resumes: {similar_resumes}")
+
+    return similar_resumes

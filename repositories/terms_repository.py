@@ -23,3 +23,17 @@ class TermsRepository:
                         VALUES (%s, %s, %s, %s);
                         """, (resume_id, term, terms_count, tf),
                     )
+
+    async def clear(
+            self,
+            resume_id: int,
+    ) -> None:
+        async with self.pool.acquire() as conn:
+            async with conn.cursor() as cursor:
+                await cursor.execute(
+                    """
+                    DELETE
+                    FROM terms t
+                    WHERE t.resume_id = %s;
+                    """, (resume_id,),
+                )

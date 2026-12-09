@@ -28,6 +28,13 @@ class DataBaseRepository:
         await self.idf_repository.update_tabel()
         return resume_id
 
+    async def write_closed_document_terms(
+            self,
+            context: str,
+    ):
+        await self.terms_repository.clear(0)
+        await self.terms_repository.write(0, tokenization(context))
+
     async def get_count_of_resumes(
             self,
             filters: Optional[Resume] = None,
@@ -55,3 +62,8 @@ class DataBaseRepository:
             resume_id: int,
     ) -> list[int]:
         return await self.resumes_repository.get_similar_resumes(resume_id)
+
+    async def find_similar_resumes(
+            self,
+    ) -> list[int]:
+        return await self.resumes_repository.find_similar_resumes()
