@@ -96,7 +96,7 @@ async def load_open_document(
         )
     except ResumeExists as err:
         await message.reply(
-            text=f"Документ {document.file_name} уже есть в базе: {", ".join(map(str, err.similar_resumes))}.\n"
+            text=f"Документ {document.file_name} уже есть в базе: #{", #".join(map(str, err.similar_resumes))}.\n"
                  f"Удалите документ вручную, если это необходимо. ",
         )
     except Exception as err:
