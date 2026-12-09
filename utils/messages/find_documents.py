@@ -153,11 +153,11 @@ async def create_resumes_message(
             "level": str(resume.knowledge_of_languages).split()[1],
         }]
     msg: str = f"Найдено {await repo.get_count_of_resumes(
-        **params,
+        resume, targets,
     )} файлов\n\n"
 
     for table_id, resume in (await repo.get_resumes(
-            10, 0, **params,
+            10, 0, resume, targets,
     )).items():
         msg += f"#{table_id}: {resume.name if resume.name else 'Без имени'}\n"
 

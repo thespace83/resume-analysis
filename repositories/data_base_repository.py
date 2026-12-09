@@ -34,3 +34,12 @@ class DataBaseRepository:
             targets: Optional[list[int]] = None,
     ) -> int:
         return await self.resumes_repository.get_count_of_resumes(filters, targets)
+
+    async def get_resumes(
+            self,
+            limit: int,
+            offset: int,
+            filters: Optional[Resume] = None,
+            targets: Optional[list[int]] = None,
+    ) -> dict[int, Resume]:
+        return await self.resumes_repository.get_resumes(limit, offset, filters, targets)
