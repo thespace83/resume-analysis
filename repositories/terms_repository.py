@@ -11,14 +11,15 @@ class TermsRepository:
     async def write(
             self,
             resume_id: int,
-            terms: dict[str, int],
+            terms: dict[str, float | int],
     ) -> None:
         async with self.pool.acquire() as conn:
             async with conn.cursor() as cursor:
                 for term, terms_count in terms.items():
+                    tf: float | int = terms_count / len(terms)
                     await cursor.execute(
                         """
-                        INSERT INTO `resume-analysis`.`terms` (`resume_id`, `term`, `terms_count`)
-                        VALUES (%s, %s, %s);
-                        """, (resume_id, term, terms_count),
+                        INSERT INTO `resume-analysis`.`terms` (`resume_id`, `term`, `terms_count`, `tf`)
+                        VALUES (%s, %s, %s, %s);
+                        """, (resume_id, term, terms_count, tf),
                     )

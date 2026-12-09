@@ -32,11 +32,11 @@ def _remove_stop_list_words(
 
 def tokenization(
         context: str,
-) -> dict[str, int]:
+) -> dict[str, float | int]:
     context = context.lower().replace("\n", " ").replace(".", "").replace(",", "").replace(":", "")
     context = _remove_stop_list_words(context)
 
-    terms: dict[str, int] = {}
+    terms: dict[str, float | int] = {}
 
     for word in context.split():
         if word in terms:
