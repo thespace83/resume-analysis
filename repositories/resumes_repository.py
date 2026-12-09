@@ -277,18 +277,18 @@ class ResumesRepository:
                 similar = []
                 await cursor.execute(
                     """
-                    SELECT `resume-analysis`.similar_resumes.similar
-                    FROM `resume-analysis`.similar_resumes
-                    WHERE `resume-analysis`.similar_resumes.id = %s;
+                    SELECT similar_resumes.similar
+                    FROM similar_resumes
+                    WHERE similar_resumes.id = %s;
                     """,
                     (resume_id,),
                 )
                 similar += [row[0] for row in await cursor.fetchall()]
                 await cursor.execute(
                     """
-                    SELECT `resume-analysis`.similar_resumes.id
-                    FROM `resume-analysis`.similar_resumes
-                    WHERE `resume-analysis`.similar_resumes.similar = %s;
+                    SELECT similar_resumes.id
+                    FROM similar_resumes
+                    WHERE similar_resumes.similar = %s;
                     """,
                     (resume_id,),
                 )

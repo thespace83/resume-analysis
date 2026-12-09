@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     DB_HOST: str = "localhost"
     DB_PORT: int = 3306
     DB_USER: str = "root"
+    DB_NAME: str
     DB_PASSWORD: str
     YANDEX_CLOUD_FOLDER: str
     YANDEX_CLOUD_API_KEY: str

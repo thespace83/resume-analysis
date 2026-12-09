@@ -19,7 +19,7 @@ class TermsRepository:
                     tf: float | int = terms_count / len(terms)
                     await cursor.execute(
                         """
-                        INSERT INTO `resume-analysis`.`terms` (`resume_id`, `term`, `terms_count`, `tf`)
+                        INSERT INTO `terms` (`resume_id`, `term`, `terms_count`, `tf`)
                         VALUES (%s, %s, %s, %s);
                         """, (resume_id, term, terms_count, tf),
                     )
