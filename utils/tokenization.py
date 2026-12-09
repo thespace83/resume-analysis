@@ -33,7 +33,7 @@ def _remove_stop_list_words(
 def tokenization(
         context: str,
 ) -> dict[str, float | int]:
-    context = context.lower().replace("\n", " ").replace(".", "").replace(",", "").replace(":", "")
+    context = context.lower().replace("\n", " ").replace(".", "").replace(",", "").replace(":", "").replace("ё", "е")
     context = _remove_stop_list_words(context)
 
     terms: dict[str, float | int] = {}
