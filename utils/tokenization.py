@@ -38,7 +38,7 @@ def tokenization(
 
     terms: dict[str, float | int] = {}
 
-    for word in list[str](set(context.split())):
+    for word in context.split():
         if word in terms:
             terms[word] += 1
         else:

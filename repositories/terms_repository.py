@@ -1,3 +1,5 @@
+import logging
+
 import aiomysql
 
 
@@ -15,6 +17,7 @@ class TermsRepository:
     ) -> None:
         async with self.pool.acquire() as conn:
             async with conn.cursor() as cursor:
+                logging.debug(f"Terms: {terms}")
                 for term, terms_count in terms.items():
                     tf: float | int = terms_count / len(terms)
                     await cursor.execute(
