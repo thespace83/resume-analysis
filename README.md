@@ -54,12 +54,6 @@ pip install -r requirements.txt
 
 Создайте файл `.env` в корне проекта:
 
-```env
-TELEGRAM_BOT_TOKEN=your_telegram_token
-YANDEX_API_KEY=your_yandex_api_key
-DATABASE_URL=postgresql://user:password@localhost:5432/resume_db
-```
-
 5. **Запустите бота:**
 
 ```bash
