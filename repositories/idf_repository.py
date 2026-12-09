@@ -25,6 +25,7 @@ class IDFRepository:
                     UPDATE idf i
                         JOIN (SELECT t.term, COUNT(*) as df
                               FROM terms t
+                              WHERE t.resume_id != 0
                               GROUP BY t.term) d ON d.term = i.term
                         CROSS JOIN (SELECT COUNT(DISTINCT resume_id) AS n_docs
                                     FROM terms) n
