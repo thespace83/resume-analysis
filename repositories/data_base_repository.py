@@ -65,5 +65,12 @@ class DataBaseRepository:
 
     async def find_similar_resumes(
             self,
+            target: Optional[int] = None,
     ) -> list[int]:
-        return await self.resumes_repository.find_similar_resumes()
+        return await self.resumes_repository.find_similar_resumes(target)
+
+    async def delete(
+            self,
+            resume_id,
+    ) -> bool:
+        return await self.resumes_repository.delete(resume_id)

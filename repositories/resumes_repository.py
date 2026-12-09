@@ -298,21 +298,23 @@ class ResumesRepository:
 
     async def find_similar_resumes(
             self,
+            target: Optional[int] = None,
     ) -> list[int]:
-
+        if target is None:
+            target = 0
         async with self.pool.acquire() as conn:
             async with conn.cursor() as cursor:
                 await cursor.execute(
                     """
                     SELECT r.id
                     FROM resumes r
-                    WHERE r.id != 0
+                    WHERE r.id != %s
                       AND (SELECT (SUM(sub1.tf_idf * sub2.tf_idf) / (SELECT SQRT(SUM(tf_idf * tf_idf)) as lenght
                                                                      FROM (SELECT i.term,
                                                                                   COALESCE((i.idf * (SELECT t.tf
                                                                                                      FROM terms t
                                                                                                      WHERE t.term = i.term
-                                                                                                       AND t.resume_id = 0)),
+                                                                                                       AND t.resume_id = %s)),
                                                                                            0) as tf_idf
                                                                            FROM idf i) as sub) /
                                    (SELECT SQRT(SUM(tf_idf * tf_idf)) as lenght
@@ -322,7 +324,7 @@ class ResumesRepository:
                                                           0) as tf_idf
                                           FROM idf i) as sub)) as reult
                            FROM (SELECT i.term,
-                                        COALESCE((i.idf * (SELECT t.tf FROM terms t WHERE t.term = i.term AND t.resume_id = 0)),
+                                        COALESCE((i.idf * (SELECT t.tf FROM terms t WHERE t.term = i.term AND t.resume_id = %s)),
                                                  0) as tf_idf
                                  FROM idf i) as sub1,
                                 (SELECT i.term,
@@ -330,7 +332,7 @@ class ResumesRepository:
                                                  0) as tf_idf
                                  FROM idf i) as sub2
                            WHERE sub1.term = sub2.term) > 0.5
-                    """)
+                    """, (target, target, target))
                 rows = await cursor.fetchall()
                 return [row[0] for row in rows]
 

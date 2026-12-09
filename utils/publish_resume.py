@@ -1,9 +1,11 @@
 import asyncio
+import logging
 
 from aiogram import Bot
 from aiogram.types import Document
 
 from exeptions.not_open_resume import NotOpenResume
+from exeptions.resume_exists import ResumeExists
 from models.resume import Resume
 from repositories.data_base_repository import DataBaseRepository
 from utils.ai.ai import get_resume
@@ -14,7 +16,7 @@ async def publish_document(
         bot: Bot,
         repo: DataBaseRepository,
         document: Document,
-):
+) -> int:
     await download_document(bot, document)
 
     def _process() -> Resume:
@@ -26,4 +28,10 @@ async def publish_document(
     if resume.name == "":
         raise NotOpenResume
 
-    await repo.create_resume(resume)
+    resume_id: int = await repo.create_resume(resume)
+
+    similar_resumes = await repo.find_similar_resumes(resume_id)
+    if len(similar_resumes) != 0:
+        raise ResumeExists(similar_resumes)
+
+    return resume_id

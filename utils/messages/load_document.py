@@ -1,11 +1,13 @@
 import logging
 import traceback
+from typing import Optional
 
 from aiogram import Bot
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message, Document
 
 from exeptions.not_open_resume import NotOpenResume
+from exeptions.resume_exists import ResumeExists
 from keyboards.default import get_cancel_keyboard
 from repositories.data_base_repository import DataBaseRepository
 from states import LoadResumeState, MenuState
@@ -91,6 +93,11 @@ async def load_open_document(
     except NotOpenResume:
         await message.reply(
             text=f"Документ {document.file_name} не открытое резюме",
+        )
+    except ResumeExists as err:
+        await message.reply(
+            text=f"Документ {document.file_name} уже есть в базе: {", ".join(map(str, err.similar_resumes))}.\n"
+                 f"Удалите документ вручную, если это необходимо. ",
         )
     except Exception as err:
         await message.reply(
