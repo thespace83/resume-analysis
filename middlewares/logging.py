@@ -18,11 +18,13 @@ class LoggingMiddleware(BaseMiddleware):
             event: TelegramObject,
             data: dict[str, Any],
     ) -> Any:
+        logger.debug(f"Handler \"{data["handler"].callback.__name__}\" executed.")
         if isinstance(event, Message) and event.from_user:
             logger.info(
-                "Message from %s (%s): %r",
+                "Message from %s (%s) state: %s. Message: %r",
                 event.from_user.id,
                 event.from_user.full_name,
+                await data["state"].get_state(),
                 event.text,
             )
         return await handler(event, data)
