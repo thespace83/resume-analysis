@@ -3,7 +3,6 @@ from aiogram.types import Message
 
 from models.resume import Resume
 from repositories.data_base_repository import DataBaseRepository
-from repositories.resumes_repository import ResumesRepository
 from states.downloading import DownloadingState
 from utils.file_service import get_document
 from utils.messages.find_documents import activate_find_document

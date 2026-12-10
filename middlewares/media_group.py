@@ -24,7 +24,7 @@ class MediaGroupMiddleware(BaseMiddleware):
 
             if group_id in self.medias:
                 self.medias[group_id].append(event)
-                return
+                return None
 
             self.medias[group_id] = [event]
             await asyncio.sleep(self.latency)

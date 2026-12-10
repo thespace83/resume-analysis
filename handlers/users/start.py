@@ -7,7 +7,6 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
 from repositories.data_base_repository import DataBaseRepository
-from repositories.resumes_repository import ResumesRepository
 from utils.messages.menu import activate_main_menu
 
 router = Router(name="users:start")

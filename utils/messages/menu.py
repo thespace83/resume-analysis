@@ -3,7 +3,6 @@ from aiogram.types import Message
 
 from keyboards.default import get_menu_keyboard
 from repositories.data_base_repository import DataBaseRepository
-from repositories.resumes_repository import ResumesRepository
 from states import MenuState
 
 

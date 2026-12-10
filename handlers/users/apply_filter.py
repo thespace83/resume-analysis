@@ -6,6 +6,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
 from models.resume import FilterTypes
+from repositories.data_base_repository import DataBaseRepository
 from states import FiltersState
 from utils.messages.apply_filter import apply_filter, reset_filters
 from utils.messages.find_documents import activate_filters

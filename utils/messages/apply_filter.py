@@ -3,7 +3,6 @@ from aiogram.types import Message
 
 from models.resume import FilterTypes
 from repositories.data_base_repository import DataBaseRepository
-from repositories.resumes_repository import ResumesRepository
 from states import FiltersState
 from utils.messages.find_documents import activate_find_document
 from utils.messages.select_filter import activate_filter

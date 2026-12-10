@@ -1,6 +1,5 @@
 import logging
 import traceback
-from typing import Optional
 
 from aiogram import Bot
 from aiogram.fsm.context import FSMContext
@@ -12,7 +11,6 @@ from keyboards.default import get_cancel_keyboard
 from repositories.data_base_repository import DataBaseRepository
 from states import LoadResumeState, MenuState
 from utils.closed_resume import find_similar_document
-from utils.messages.find_documents import activate_find_document
 from utils.messages.menu import activate_main_menu
 from utils.publish_resume import publish_document
 
