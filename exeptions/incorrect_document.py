@@ -1,0 +1,2 @@
+class IncorrectDocument(Exception):
+    pass

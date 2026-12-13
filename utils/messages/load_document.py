@@ -5,6 +5,7 @@ from aiogram import Bot
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message, Document
 
+from exeptions.incorrect_document import IncorrectDocument
 from exeptions.not_open_resume import NotOpenResume
 from exeptions.resume_exists import ResumeExists
 from keyboards.default import get_cancel_keyboard
@@ -56,6 +57,7 @@ async def load_document(
             "Бот поддерживает форматы .pdf и .docx"
             "Максимальный размер файла 20МБ",
         )
+        raise IncorrectDocument
     return document
 
 
@@ -65,18 +67,20 @@ async def load_closed_document(
         message: Message,
         repo: DataBaseRepository,
 ) -> None:
-    document: Document = await load_document(message)
-
     try:
-        similar_with_target: list[int] = await find_similar_document(bot, repo, document)
-        similar_resumes: list[int] | None = await state.get_value("targets")
-        if similar_resumes is None:
-            similar_resumes = []
-        similar_resumes += similar_with_target
-        await state.update_data(targets=similar_resumes)
-    except Exception as err:
-        logging.error(err)
-        traceback.print_exc()
+        document: Document = await load_document(message)
+        try:
+            similar_with_target: list[int] = await find_similar_document(bot, repo, document)
+            similar_resumes: list[int] | None = await state.get_value("targets")
+            if similar_resumes is None:
+                similar_resumes = []
+            similar_resumes += similar_with_target
+            await state.update_data(targets=similar_resumes)
+        except Exception as err:
+            logging.error(err)
+            traceback.print_exc()
+    except IncorrectDocument:
+        pass
 
 
 async def load_open_document(
@@ -84,25 +88,28 @@ async def load_open_document(
         message: Message,
         repo: DataBaseRepository,
 ) -> None:
-    document: Document = await load_document(message)
-
     try:
-        await publish_document(bot, repo, document)
-    except NotOpenResume:
-        await message.reply(
-            text=f"Документ {document.file_name} не открытое резюме",
-        )
-    except ResumeExists as err:
-        await message.reply(
-            text=f"Документ {document.file_name} уже есть в базе: #{", #".join(map(str, err.similar_resumes))}.\n"
-                 f"Удалите документ вручную, если это необходимо. ",
-        )
-    except Exception as err:
-        await message.reply(
-            text=f"Документ {document.file_name} не загрузился, попробуйте ещё раз",
-        )
-        logging.error(err)
-        traceback.print_exc()
+        document: Document = await load_document(message)
+
+        try:
+            await publish_document(bot, repo, document)
+        except NotOpenResume:
+            await message.reply(
+                text=f"Документ {document.file_name} не открытое резюме",
+            )
+        except ResumeExists as err:
+            await message.reply(
+                text=f"Документ {document.file_name} уже есть в базе: #{", #".join(map(str, err.similar_resumes))}.\n"
+                     f"Удалите документ вручную, если это необходимо. ",
+            )
+        except Exception as err:
+            await message.reply(
+                text=f"Документ {document.file_name} не загрузился, попробуйте ещё раз",
+            )
+            logging.error(err)
+            traceback.print_exc()
+    except IncorrectDocument:
+        pass
 
 
 def is_document_correct(
