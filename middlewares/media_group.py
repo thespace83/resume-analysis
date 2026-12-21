@@ -35,9 +35,10 @@ class MediaGroupMiddleware(BaseMiddleware):
                 media_events = self.medias.pop(group_id)
                 data["media_events"] = media_events
 
-                logging.info("Media Group Middleware end execution")
+                logging.info("Media Group Middleware end execution 1")
                 return await handler(event, data)
 
+            logging.info("Media Group Middleware end execution 2")
             return await handler(event, data)
         except Exception as exc:
             traceback.print_exc()
