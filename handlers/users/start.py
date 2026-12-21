@@ -1,6 +1,8 @@
 """Handles the /start command."""
 from __future__ import annotations
 
+import logging
+
 from aiogram import Router
 from aiogram.filters import CommandStart
 from aiogram.fsm.context import FSMContext
@@ -18,4 +20,5 @@ async def start_handler(
         state: FSMContext,
         repo: DataBaseRepository,
 ) -> None:
+    logging.debug(f"Real execute start command")
     await activate_main_menu(message, state, repo)
