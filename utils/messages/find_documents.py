@@ -1,3 +1,4 @@
+import logging
 import os
 
 from aiogram import html
@@ -192,7 +193,11 @@ async def create_filters_message(
         if value is not None:
             exists = True
             if param == "targets":
-                value = "#" + " #".join(map(str, value))
+                logging.debug(f"{value}")
+                if value != []:
+                    value = "#" + " #".join(map(str, value))
+                else:
+                    value = "нет подходящих"
             filters += f" {name}: {value}\n"
 
     if exists:
