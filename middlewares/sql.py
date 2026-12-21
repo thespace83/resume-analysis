@@ -1,3 +1,4 @@
+import traceback
 from typing import Callable, Dict, Any, Awaitable
 
 import aiomysql
@@ -35,7 +36,10 @@ class DbSessionMiddleware(BaseMiddleware):
             event: TelegramObject,
             data: Dict[str, Any],
     ) -> Any:
-        async with self.pool.acquire() as conn:
-            data["repo"] = DataBaseRepository(self.pool)
-            data["conn"] = conn
-            return await handler(event, data)
+        try:
+            async with self.pool.acquire() as conn:
+                data["repo"] = DataBaseRepository(self.pool)
+                data["conn"] = conn
+                return await handler(event, data)
+        except Exception as exc:
+            traceback.print_exc()

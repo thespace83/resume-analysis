@@ -1,4 +1,5 @@
 import asyncio
+import traceback
 from typing import Any, Awaitable, Callable
 
 from aiogram import BaseMiddleware
@@ -19,17 +20,20 @@ class MediaGroupMiddleware(BaseMiddleware):
             event: TelegramObject,
             data: dict[str, Any],
     ) -> Any:
-        if isinstance(event, Message) and event.media_group_id:
-            group_id = event.media_group_id
+        try:
+            if isinstance(event, Message) and event.media_group_id:
+                group_id = event.media_group_id
 
-            if group_id in self.medias:
-                self.medias[group_id].append(event)
-                return None
+                if group_id in self.medias:
+                    self.medias[group_id].append(event)
+                    return None
 
-            self.medias[group_id] = [event]
-            await asyncio.sleep(self.latency)
-            media_events = self.medias.pop(group_id)
-            data["media_events"] = media_events
+                self.medias[group_id] = [event]
+                await asyncio.sleep(self.latency)
+                media_events = self.medias.pop(group_id)
+                data["media_events"] = media_events
+                return await handler(event, data)
+
             return await handler(event, data)
-
-        return await handler(event, data)
+        except Exception as exc:
+            traceback.print_exc()
