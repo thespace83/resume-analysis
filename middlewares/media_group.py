@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import traceback
 from typing import Any, Awaitable, Callable
 
@@ -20,6 +21,7 @@ class MediaGroupMiddleware(BaseMiddleware):
             event: TelegramObject,
             data: dict[str, Any],
     ) -> Any:
+        logging.info("Media Group Middleware start execution")
         try:
             if isinstance(event, Message) and event.media_group_id:
                 group_id = event.media_group_id
@@ -32,6 +34,8 @@ class MediaGroupMiddleware(BaseMiddleware):
                 await asyncio.sleep(self.latency)
                 media_events = self.medias.pop(group_id)
                 data["media_events"] = media_events
+
+                logging.info("Media Group Middleware end execution")
                 return await handler(event, data)
 
             return await handler(event, data)

@@ -1,3 +1,4 @@
+import logging
 import traceback
 from typing import Callable, Dict, Any, Awaitable
 
@@ -36,10 +37,13 @@ class DbSessionMiddleware(BaseMiddleware):
             event: TelegramObject,
             data: Dict[str, Any],
     ) -> Any:
+        logging.info("SQL Middleware start execution")
         try:
             async with self.pool.acquire() as conn:
                 data["repo"] = DataBaseRepository(self.pool)
                 data["conn"] = conn
+
+                logging.info("SQL Middleware end execution")
                 return await handler(event, data)
         except Exception as exc:
             traceback.print_exc()
