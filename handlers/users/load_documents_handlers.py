@@ -16,7 +16,7 @@ from utils.messages.menu import activate_main_menu
 router = Router(name="users:load")
 
 
-@router.message(MenuState.menu, F.text == "Загрузка Закрытого Резюме")
+@router.message(MenuState.menu, F.text == "Поиск По Закрытому Резюме")
 async def load_closed_document_handler(
         message: Message,
         state: FSMContext,
