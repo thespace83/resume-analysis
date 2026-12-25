@@ -27,12 +27,6 @@ async def activate_load_closed_document(
     )
 
 
-async def start_load_documents(
-        state: FSMContext,
-) -> None:
-    await state.set_state(MenuState.menu)
-
-
 async def load_document(
         message: Message,
 ) -> Document:
@@ -89,16 +83,17 @@ async def load_open_document(
             await publish_document(bot, repo, document)
         except NotOpenResume:
             await message.reply(
-                text=f"Документ {document.file_name} не открытое резюме",
+                text=f"Документ {document.file_name} не открытое резюме.\n"
+                     f"Документ не будет загружен в базу. ",
             )
         except ResumeExists as err:
             await message.reply(
                 text=f"Документ {document.file_name} уже есть в базе: #{", #".join(map(str, err.similar_resumes))}.\n"
-                     f"Удалите документ вручную, если это необходимо. ",
+                     f"Документ будет удалён из базы. ",
             )
         except Exception as err:
             await message.reply(
-                text=f"Документ {document.file_name} не загрузился, попробуйте ещё раз",
+                text=f"Документ {document.file_name} не загрузился, попробуйте ещё раз.",
             )
             logging.error(err)
             traceback.print_exc()

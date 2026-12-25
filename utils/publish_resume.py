@@ -31,6 +31,7 @@ async def publish_document(
 
     similar_resumes = await repo.find_similar_resumes(resume_id)
     if len(similar_resumes) != 0:
+        await repo.delete(resume_id)
         raise ResumeExists(similar_resumes)
 
     return resume_id

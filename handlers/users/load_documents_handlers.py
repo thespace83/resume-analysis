@@ -9,8 +9,7 @@ from aiogram.types import Message
 from repositories.data_base_repository import DataBaseRepository
 from states import LoadResumeState, MenuState
 from utils.messages.find_documents import activate_find_document
-from utils.messages.load_document import load_open_document, load_closed_document, start_load_documents, \
-    activate_load_closed_document
+from utils.messages.load_document import load_open_document, load_closed_document, activate_load_closed_document
 from utils.messages.menu import activate_main_menu
 
 router = Router(name="users:load")
@@ -52,12 +51,10 @@ async def closed_document_delivered_handler(
 async def open_document_delivered_handler(
         message: Message,
         bot: Bot,
-        state: FSMContext,
         repo: DataBaseRepository,
         media_events: Optional[list[Message]] = None,
 ) -> None:
     messages = media_events or [message]
 
-    await start_load_documents(state)
     for msg in messages:
         await load_open_document(bot, msg, repo)
