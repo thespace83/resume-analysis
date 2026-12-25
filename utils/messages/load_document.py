@@ -28,15 +28,9 @@ async def activate_load_closed_document(
 
 
 async def start_load_documents(
-        message: Message,
-        repo: DataBaseRepository,
         state: FSMContext,
 ) -> None:
     await state.set_state(MenuState.menu)
-    await message.answer(
-        "Документы обрабатывается и через некоторое время будут доступны",
-    )
-    await activate_main_menu(message, state, repo)
 
 
 async def load_document(

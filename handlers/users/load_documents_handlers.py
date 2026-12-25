@@ -58,6 +58,6 @@ async def open_document_delivered_handler(
 ) -> None:
     messages = media_events or [message]
 
-    await start_load_documents(message, repo, state)
+    await start_load_documents(state)
     for msg in messages:
         await load_open_document(bot, msg, repo)
